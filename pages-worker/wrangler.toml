@@ -1,0 +1,13 @@
+name = "kuse-pages-worker"
+main = "worker.js"
+compatibility_date = "2024-12-01"
+
+# Route configuration for *.pages.kuse.ai
+# routes = [
+#   { pattern = "*.pages.kuse.ai", zone_name = "kuse.ai" }
+# ]
+
+# R2 bucket binding - uses the same bucket as the folder service
+[[r2_buckets]]
+binding = "PAGES_BUCKET"
+bucket_name = "kuse-ai-pages"  # Update to match KUSE_AI_CLOUDFLARE_R2_BUCKET_NAME
