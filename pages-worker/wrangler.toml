@@ -2,12 +2,30 @@ name = "kuse-pages-worker"
 main = "worker.js"
 compatibility_date = "2024-12-01"
 
-# Route configuration for *.pages.kuse.ai
-# routes = [
-#   { pattern = "*.pages.kuse.ai", zone_name = "kuse.ai" }
-# ]
+# ─── Staging ───────────────────────────────────────────────────────────────────
+[env.staging]
+name = "kuse-pages-worker-staging"
+routes = [
+  { pattern = "*.pages-staging.kuse.ai", zone_name = "kuse.ai" }
+]
 
-# R2 bucket binding - uses the same bucket as the folder service
-[[r2_buckets]]
+[env.staging.vars]
+PAGES_DOMAIN = "pages.staging.kuse.ai"
+
+[[env.staging.r2_buckets]]
 binding = "PAGES_BUCKET"
-bucket_name = "kuse-ai-pages"  # Update to match KUSE_AI_CLOUDFLARE_R2_BUCKET_NAME
+bucket_name = "kuse-hosting-staging"
+
+# ─── Production ────────────────────────────────────────────────────────────────
+[env.production]
+name = "kuse-pages-worker"
+routes = [
+  { pattern = "*.pages.kuse.ai", zone_name = "kuse.ai" }
+]
+
+[env.production.vars]
+PAGES_DOMAIN = "pages.kuse.ai"
+
+[[env.production.r2_buckets]]
+binding = "PAGES_BUCKET"
+bucket_name = "kuse-hosting-prd"

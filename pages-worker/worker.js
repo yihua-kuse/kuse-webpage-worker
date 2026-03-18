@@ -65,8 +65,9 @@ export default {
     const url = new URL(request.url);
     const host = url.hostname;
 
-    // Extract slug from subdomain: {slug}.pages.kuse.ai
-    const slugMatch = host.match(/^([a-z0-9][a-z0-9-]*[a-z0-9]|[a-z0-9])\.pages\.kuse\.ai$/);
+    // Extract slug from subdomain: {slug}.{PAGES_DOMAIN}
+    const pagesDomain = (env.PAGES_DOMAIN || 'pages.kuse.ai').replace(/\./g, '\\.');
+    const slugMatch = host.match(new RegExp(`^([a-z0-9][a-z0-9-]*[a-z0-9]|[a-z0-9])\\.${pagesDomain}$`));
     if (!slugMatch) {
       return new Response('Not Found', { status: 404 });
     }
